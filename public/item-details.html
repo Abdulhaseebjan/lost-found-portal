@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Item details · Lost &amp; Found Portal</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/common.js" defer></script>
+  <script src="/js/item-details.js" defer></script>
+</head>
+<body>
+  <header class="site-header"><div class="container nav-shell">
+    <a class="brand" href="/index.html">Lost &amp; Found Portal</a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation"></nav>
+  </div></header>
+  <main class="container page-shell">
+    <a class="back-link" href="/index.html">← Back to items</a>
+    <div class="alert" id="page-alert" role="status" aria-live="polite"></div>
+    <p class="loading-note" id="item-loading">Loading item…</p>
+    <section id="item-details"></section>
+    <section class="content-panel hidden" id="owner-actions">
+      <div class="section-heading"><div><p class="eyebrow eyebrow-blue">Your listing</p><h2>Manage item</h2></div></div>
+      <div class="button-row">
+        <button class="button button-secondary" id="edit-toggle" type="button">Edit item</button>
+        <button class="button button-danger" id="delete-item" type="button">Delete item</button>
+      </div>
+      <form id="edit-form" class="stack-form hidden">
+        <div class="form-row">
+          <label class="field"><span>Title</span><input name="title" minlength="3" maxlength="100" required></label>
+          <label class="field"><span>Status</span><select name="status"><option value="open">Open</option><option value="claimed">Claimed</option><option value="resolved">Resolved</option></select></label>
+        </div>
+        <label class="field"><span>Description</span><textarea name="description" rows="4" minlength="10" maxlength="1000" required></textarea></label>
+        <div class="form-row">
+          <label class="field"><span>Category</span><select name="category" required><option>Electronics</option><option>Documents</option><option>Clothing</option><option>Bags</option><option>Keys</option><option>Other</option></select></label>
+          <label class="field"><span>Report type</span><select name="reportType" required><option value="lost">Lost</option><option value="found">Found</option></select></label>
+        </div>
+        <div class="form-row">
+          <label class="field"><span>Location</span><input name="location" maxlength="150" required></label>
+          <label class="field"><span>Date</span><input name="date" type="date" required></label>
+        </div>
+        <label class="field"><span>Replace image <small>(optional)</small></span><input name="image" type="file" accept="image/jpeg,image/png,image/webp"></label>
+        <button class="button button-primary" type="submit">Save changes</button>
+      </form>
+    </section>
+    <section class="content-panel hidden" id="claim-section">
+      <p class="eyebrow eyebrow-blue">Found this item?</p>
+      <h2>Make an ownership claim</h2>
+      <p class="muted">Share a few details that help the reporter confirm it belongs to you.</p>
+      <form id="claim-form" class="stack-form">
+        <label class="field"><span>Your message</span><textarea name="message" rows="4" minlength="10" maxlength="500" required></textarea></label>
+        <button class="button button-primary" type="submit">Submit claim</button>
+      </form>
+    </section>
+    <section class="content-panel hidden" id="claims-section">
+      <div class="section-heading"><div><p class="eyebrow eyebrow-blue">Responses</p><h2>Claims for this item</h2></div></div>
+      <p class="loading-note" id="claims-loading">Loading claims…</p>
+      <div class="claim-list" id="claims-list"></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container">Lost &amp; Found Portal</div></footer>
+</body>
+</html>

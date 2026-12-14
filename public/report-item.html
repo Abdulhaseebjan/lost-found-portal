@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report an item · Lost &amp; Found Portal</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/common.js" defer></script>
+  <script src="/js/report-item.js" defer></script>
+</head>
+<body>
+  <header class="site-header"><div class="container nav-shell">
+    <a class="brand" href="/index.html">Lost &amp; Found Portal</a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation"></nav>
+  </div></header>
+  <main class="container page-shell narrow-shell">
+    <section class="form-card">
+      <p class="eyebrow eyebrow-blue">Add a community listing</p>
+      <h1>Report an item</h1>
+      <p class="muted">Share enough detail to help someone recognize it.</p>
+      <div class="alert" id="page-alert" role="status" aria-live="polite"></div>
+      <form id="report-form" class="stack-form">
+        <label class="field"><span>Title</span><input type="text" name="title" minlength="3" maxlength="100" required></label>
+        <label class="field"><span>Description</span><textarea name="description" rows="5" minlength="10" maxlength="1000" required></textarea></label>
+        <div class="form-row">
+          <label class="field"><span>Category</span>
+            <select name="category" required>
+              <option value="">Choose a category</option>
+              <option>Electronics</option><option>Documents</option><option>Clothing</option>
+              <option>Bags</option><option>Keys</option><option>Other</option>
+            </select>
+          </label>
+          <label class="field"><span>Report type</span>
+            <select name="reportType" required><option value="">Choose one</option><option value="lost">Lost</option><option value="found">Found</option></select>
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="field"><span>Location</span><input type="text" name="location" maxlength="150" required></label>
+          <label class="field"><span>Date</span><input type="date" name="date" required></label>
+        </div>
+        <label class="field"><span>Image <small>(optional · JPG, PNG, or WEBP up to 5 MB)</small></span><input type="file" name="image" accept="image/jpeg,image/png,image/webp"></label>
+        <button class="button button-primary button-wide" type="submit">Publish item</button>
+      </form>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container">Lost &amp; Found Portal</div></footer>
+</body>
+</html>

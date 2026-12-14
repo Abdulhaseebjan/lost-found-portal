@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin dashboard · Lost &amp; Found Portal</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/common.js" defer></script>
+  <script src="/js/admin.js" defer></script>
+</head>
+<body>
+  <header class="site-header"><div class="container nav-shell">
+    <a class="brand" href="/index.html">Lost &amp; Found Portal</a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation"></nav>
+  </div></header>
+  <main class="container page-shell">
+    <div class="section-heading"><div><p class="eyebrow eyebrow-blue">Portal overview</p><h1>Admin dashboard</h1><p class="muted">Manage community accounts, reports, and claims.</p></div></div>
+    <div class="alert" id="page-alert" role="status" aria-live="polite"></div>
+    <section class="admin-section">
+      <h2>Dashboard statistics</h2>
+      <p class="loading-note" id="stats-loading">Loading statistics…</p>
+      <div class="stats-grid" id="stats-grid"></div>
+    </section>
+    <section class="admin-section">
+      <div class="section-heading"><div><h2>User management</h2><p class="muted">Review accounts and access roles.</p></div></div>
+      <p class="loading-note" id="users-loading">Loading users…</p>
+      <div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Joined</th><th>Actions</th></tr></thead><tbody id="users-table"></tbody></table></div>
+    </section>
+    <section class="admin-section">
+      <div class="section-heading"><div><h2>Claim management</h2><p class="muted">Recent ownership claims.</p></div></div>
+      <p class="loading-note" id="admin-claims-loading">Loading claims…</p>
+      <div class="table-wrap"><table><thead><tr><th>Item</th><th>Claimant</th><th>Message</th><th>Status</th><th>Date</th></tr></thead><tbody id="admin-claims-table"></tbody></table></div>
+    </section>
+    <section class="admin-section">
+      <div class="section-heading"><div><h2>Item management</h2><p class="muted">Review and remove community listings.</p></div></div>
+      <p class="loading-note" id="admin-items-loading">Loading items…</p>
+      <div class="table-wrap"><table><thead><tr><th>Title</th><th>Report type</th><th>Status</th><th>Reporter</th><th>Action</th></tr></thead><tbody id="admin-items-table"></tbody></table></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container">Lost &amp; Found Portal</div></footer>
+</body>
+</html>
